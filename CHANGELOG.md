@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.3 — 2026-12-15
+
+- Add hover, code actions, type definitions, implementations, callers and callees, and workspace symbol search to `vscode_symbols`.
+- Return plain-text Prompt-TSX results from native tools as text and report results flagged `hasError` as errors.
+- Match the notebook and code tool groups to current GitHub Copilot Chat tool IDs and drop notebook editing, which cannot run through the bridge.
+
 ## 0.0.2 — 2026-11-14
 
 - Use Marketplace publisher `morzan1001` for the companion extension.
