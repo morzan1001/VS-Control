@@ -45,5 +45,6 @@ In the Command Palette:
 - **VS Control: Show Connection and Tools** — inspect the bridge and available tools.
 - **VS Control: Restart Bridge** — restart the local connection.
 - **VS Control: Stop Bridge** — stop the local connection.
+- **VS Control: Pick Element for Claude** — pick an element on the active shared browser page (also a button in the browser title bar; no default shortcut, bind one in Keyboard Shortcuts if you like). It is written to `.vs-control/picks/` and added to the Claude Code extension's chat prompt when that extension is installed and `claudeCode.useTerminal` is off. Elements inside iframes cannot be picked.
 
 Claude and the bridge must run on the same host as the same user. Available native tools depend on VS Code and installed extensions.

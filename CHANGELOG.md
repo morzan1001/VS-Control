@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add **VS Control: Pick Element for Claude**: a hover overlay on the active shared browser page, started from a title-bar button or the Command Palette (no default shortcut). The pick is written to `.vs-control/picks/` and added to the Claude Code extension's chat prompt through `claude-vscode.addToChat` when available, unless `claudeCode.useTerminal` is on.
+- Add the `vscode_picked_element` tool and report picker readiness in `vscode_capabilities` and `/vs-control:doctor`.
+
 ## 0.0.2 — 2026-11-14
 
 - Use Marketplace publisher `morzan1001` for the companion extension.
