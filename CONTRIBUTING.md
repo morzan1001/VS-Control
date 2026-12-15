@@ -18,7 +18,7 @@ For changes affecting VS Code integration, also run:
 npm run test:integration
 ```
 
-This requires VS Code Desktop and uses a temporary profile. Set `VSCODE_EXECUTABLE` if needed. GitHub Actions covers tests and packaging on Linux and macOS with Node.js 20 and 24; the interactive suite runs locally.
+This requires VS Code Desktop and uses a temporary profile. Set `VSCODE_EXECUTABLE` if needed. GitHub Actions covers tests and packaging on Linux and macOS with Node.js 20 and 24; the interactive suite runs locally. CodeQL (`codeql.yml`) scans pull requests, including those from forks, pushes to `main`, and `main` weekly; merging requires its results. Keep the repository's CodeQL default setup disabled, because it blocks uploads from this workflow.
 
 ## Changes
 
