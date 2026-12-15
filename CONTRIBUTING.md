@@ -31,7 +31,7 @@ This requires VS Code Desktop and uses a temporary profile. Set `VSCODE_EXECUTAB
 ## Releases
 
 1. Update the changelog, run the checks, and merge the changes through a pull request.
-2. On the merged commit, create an annotated tag matching the package version, for example `git tag -a 0.0.2 -m "Release 0.0.2"`. Use no `v` prefix.
+2. On the merged commit, create an annotated tag matching the package version, for example `git tag -a 0.0.3 -m "Release 0.0.3"`. Use no `v` prefix.
 3. Push the tag and wait for CI to pass.
 4. Manually run **Draft release** with the tag. It builds the VSIX, plugin ZIP, and checksums using release notes from the changelog.
 5. Review and publish the draft in GitHub.
