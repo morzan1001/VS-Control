@@ -1,6 +1,6 @@
 # VS Control for Claude Code
 
-Use VS Code's browser, tests, diagnostics, code navigation, tasks, and debug configurations from the **Claude Code CLI or VS Code panel**. The included skill and session hook recommend available IDE tools when relevant.
+Use VS Code's browser, tests, diagnostics, code navigation, tasks, debug configurations, breakpoints, and debugger inspection from the **Claude Code CLI or VS Code panel**. The included skill and session hook recommend available IDE tools when relevant.
 
 ## Setup
 

@@ -1,6 +1,6 @@
 # VS Control — Claude Code Bridge
 
-Connect VS Code to the **VS Control Claude Code plugin** through a local MCP bridge. Expose integrated browser tools, native tests, editor diagnostics, code navigation, tasks, and debug configurations.
+Connect VS Code to the **VS Control Claude Code plugin** through a local MCP bridge. Expose integrated browser tools, native tests, editor diagnostics, code navigation, tasks, debug configurations, breakpoints, and debugger inspection.
 
 ## Setup
 

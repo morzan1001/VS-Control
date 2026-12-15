@@ -142,6 +142,34 @@ exports.run = async () => {
       const found = await symbols({ kind: 'workspace', query: 'greeting' });
       assert.ok(found.symbols.some(s => s.name.startsWith('greeting') && s.uri.endsWith('sample.js') && s.range.start.line === 0), JSON.stringify(found));
     });
+    await check('debugger pauses at a bridge breakpoint and inspects the frame', async () => {
+      const target = path.join(cwd, 'debug-target.js');
+      const call = async (name, args) => {
+        const result = await client.call(name, args, signal());
+        assert.ok(!result.isError, JSON.stringify(result));
+        return JSON.parse(result.content[0].text);
+      };
+      const breakpoint = await call('vscode_breakpoints', { action: 'set', path: target, line: 2 });
+      assert.equal(breakpoint.line, 2); assert.equal(breakpoint.createdByBridge, true);
+      assert.ok((await call('vscode_debug_inspect', { action: 'breakpoints' })).breakpoints.some(b => b.id === breakpoint.id && b.createdByBridge));
+      assert.ok(await vscode.debug.startDebugging(vscode.workspace.workspaceFolders[0], { type: 'node', request: 'launch', name: 'VS Control debug fixture', program: target, console: 'internalConsole' }));
+      let frame, sessionId;
+      const deadline = Date.now() + 20000;
+      while (!frame && Date.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 250));
+        try {
+          const stack = await call('vscode_debug_inspect', { action: 'stack' });
+          frame = stack.threads.flatMap(t => t.frames || []).find(f => f.path?.endsWith('debug-target.js'));
+          sessionId = stack.session.id;
+        } catch (error) { if (!/No active debug session|not paused/i.test(error.message)) throw error; }
+      }
+      assert.ok(frame, 'paused in debug-target.js'); assert.equal(frame.line, 2);
+      const scopes = (await call('vscode_debug_inspect', { action: 'variables', frameId: frame.id, sessionId })).scopes;
+      assert.ok(scopes.some(s => (s.variables || []).some(v => v.name === 'total' && v.value === '6')), JSON.stringify(scopes));
+      assert.equal((await call('vscode_debug_evaluate', { expression: 'total * 2', frameId: frame.id, sessionId })).result, '12');
+      assert.deepEqual((await call('vscode_breakpoints', { action: 'remove', id: breakpoint.id })).removed.map(b => b.id), [breakpoint.id]);
+      await call('vscode_debug', { action: 'stop' });
+    });
     await check('real task execution reports its process exit code', async () => {
       const task = new vscode.Task({ type: 'vs-control-fixture' }, vscode.TaskScope.Workspace, 'Fixture task', 'VS Control', new vscode.ProcessExecution('/usr/bin/true'));
       disposables.push(vscode.tasks.registerTaskProvider('vs-control-fixture', { provideTasks: () => [task], resolveTask: t => t }));
